@@ -1,0 +1,37 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">THE EVERYDAY EDIT · NO. 01</p>
+    <h1>Good things.<br><em>Made for every day.</em></h1>
+    <p class="hero-description">Useful tech and thoughtful essentials, chosen to make your everyday a little better.</p>
+    <a class="button button-dark" routerLink="/products">Shop the collection <span>↗</span></a>
+    <p class="hero-note"><span class="note-dot"></span> A small collection, picked with care.</p>
+  </div>
+  <div class="hero-art" aria-label="A collection of everyday tech essentials">
+    <div class="art-sun"></div>
+    <div class="art-label">NORTH<br>OBJECTS FOR EVERY DAY</div>
+    <div class="art-laptop"><div class="laptop-screen"><span>N.</span></div><div class="laptop-base"></div></div>
+    <div class="art-headphones"><span></span></div>
+    <div class="art-caption">Good tools, better days.</div>
+  </div>
+</section>
+
+<section class="benefits" aria-label="Our approach">
+  <div><span>01</span><p>Considered essentials</p></div>
+  <div><span>02</span><p>Simple, useful design</p></div>
+  <div><span>03</span><p>Made for real life</p></div>
+</section>
+
+<section class="featured-section" *ngIf="featuredProducts.length">
+  <div class="section-heading">
+    <div><p class="eyebrow">A FEW GOOD THINGS</p><h2>Meet the collection</h2></div>
+    <a class="text-link" routerLink="/products">View everything <span>↗</span></a>
+  </div>
+  <div class="featured-grid">
+    <a class="featured-card" *ngFor="let product of featuredProducts" [routerLink]="['/products']">
+      <div class="featured-image"><img [src]="productImage(product)" [alt]="product.name"></div>
+      <div class="featured-info"><div><h3>{{ product.name }}</h3><p>Everyday essential</p></div><strong>{{ product.price | number:'1.0-2' }} TND</strong></div>
+    </a>
+  </div>
+</section>
+
+<footer class="home-footer"><span>NORTH GOODS</span><span>Thoughtful things for everyday living.</span></footer>

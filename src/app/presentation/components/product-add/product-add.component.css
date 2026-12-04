@@ -1,0 +1,2 @@
+.error { color: #a00; display: block; }
+input:not([type="checkbox"]) { margin-left: 8px; }

@@ -1,0 +1,25 @@
+<section class="editor-page">
+  <p class="eyebrow">NORTH GOODS / THE SHOP</p>
+  <a class="back-link" routerLink="/products">← Back to collection</a>
+  <div class="editor-panel">
+    <p class="eyebrow">KEEPING IT CURRENT</p>
+    <h1>Edit product</h1>
+    <p class="editor-intro">Update the details for this everyday essential.</p>
+    <p class="state-message" *ngIf="loading">Loading product...</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <form *ngIf="productForm" [formGroup]="productForm" (ngSubmit)="save()">
+      <label class="field-label">Product name<input formControlName="name"></label>
+      <small class="error" *ngIf="submitted && productForm.controls['name'].errors?.['required']">Please enter a product name.</small>
+      <div class="field-row">
+        <label class="field-label">Price <span>TND</span><input type="number" min="0" formControlName="price"></label>
+        <label class="field-label">Quantity<input type="number" min="0" formControlName="quantity"></label>
+      </div>
+      <small class="error" *ngIf="submitted && (productForm.controls['price'].errors || productForm.controls['quantity'].errors)">Price and quantity must be zero or more.</small>
+      <div class="check-row">
+        <label><input type="checkbox" formControlName="available"> Available to shop</label>
+        <label><input type="checkbox" formControlName="selected"> Mark as a North pick</label>
+      </div>
+      <div class="form-actions"><button class="save-button" type="submit">Save changes <span>↗</span></button><a routerLink="/products">Cancel</a></div>
+    </form>
+  </div>
+</section>

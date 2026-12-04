@@ -1,0 +1,28 @@
+{
+  "products": [
+    {
+      "name": "Notebook",
+      "price": 1250,
+      "quantity": 2,
+      "selected": true,
+      "available": true,
+      "id": 1
+    },
+    {
+      "name": "Headphones",
+      "price": 180,
+      "quantity": 4,
+      "selected": false,
+      "available": true,
+      "id": 2
+    },
+    {
+      "name": "Keyboard",
+      "price": 95,
+      "quantity": 0,
+      "selected": false,
+      "available": false,
+      "id": 3
+    }
+  ]
+}

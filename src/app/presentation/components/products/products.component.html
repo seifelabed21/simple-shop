@@ -1,0 +1,46 @@
+<section class="shop-page">
+  <div class="shop-heading">
+    <div>
+      <p class="eyebrow">NORTH GOODS / THE SHOP</p>
+      <h1>The collection</h1>
+      <p class="shop-intro">Good tools and everyday essentials. Nothing extra.</p>
+    </div>
+    <a class="button button-dark" routerLink="/newProduct"><span>＋</span> Add a product</a>
+  </div>
+
+  <div class="shop-toolbar">
+    <div class="filter-tabs" aria-label="Filter products">
+      <button type="button" [class.active]="activeFilter === 'all'" (click)="loadAll()">All</button>
+      <button type="button" [class.active]="activeFilter === 'available'" (click)="loadAvailable()">In stock</button>
+      <button type="button" [class.active]="activeFilter === 'selected'" (click)="loadSelected()">Featured</button>
+    </div>
+    <form class="search-form" #f="ngForm" (ngSubmit)="search(f.value.keyword)">
+      <span aria-hidden="true">⌕</span>
+      <input name="keyword" ngModel placeholder="Find something good" aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <p class="result-count" *ngIf="!loading && !errorMessage">{{ products.length }} {{ products.length === 1 ? 'piece' : 'pieces' }} in the collection</p>
+  <p class="state-message" *ngIf="loading">Loading the collection…</p>
+  <p class="state-message error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="state-message" *ngIf="!loading && !errorMessage && products.length === 0">Nothing here yet. Try another search.</p>
+
+  <div class="product-grid" *ngIf="products.length">
+    <article class="product-card" *ngFor="let product of products">
+      <div class="product-image">
+        <span class="product-badge" *ngIf="product.selected">NORTH PICK</span>
+        <span class="product-stock" [class.out-of-stock]="!product.available || product.quantity === 0">{{ product.available && product.quantity > 0 ? 'Available' : 'Sold out' }}</span>
+        <img [src]="productImage(product)" [alt]="product.name">
+      </div>
+      <div class="product-details">
+        <div class="product-title-row"><div><p class="product-category">EVERYDAY TECH</p><h2>{{ product.name }}</h2></div><strong>{{ product.price | number:'1.0-2' }} <small>TND</small></strong></div>
+        <p class="product-quantity">{{ product.quantity > 0 ? product.quantity + ' in stock' : 'Currently out of stock' }}</p>
+        <div class="product-actions">
+          <button class="feature-button" type="button" (click)="toggleSelected(product)">{{ product.selected ? '★ Featured' : '☆ Feature' }}</button>
+          <div><a [routerLink]="['/editProduct', product.id]" [attr.aria-label]="'Edit ' + product.name">Edit</a><button class="delete-button" type="button" (click)="deleteProduct(product)" [attr.aria-label]="'Delete ' + product.name">Delete</button></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
